@@ -1,0 +1,37 @@
+package com.bridgelabz.greetingapp.controller;
+
+import com.bridgelabz.greetingapp.dto.MessageDTO;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController                  // return values are converted to JSON
+@RequestMapping("/greeting")     // common start of every URL here
+public class GreetingController {
+
+    /*
+    Using GreetingController return JSON for different HTTP Methods
+    */
+    @GetMapping
+    public MessageDTO getGreeting() {
+        return new MessageDTO("Hello from GET Method");
+    }
+
+    @PostMapping
+    public MessageDTO postGreeting() {
+        return new MessageDTO("Hello from POST Method");
+    }
+
+    @PutMapping
+    public MessageDTO putGreeting() {
+        return new MessageDTO("Hello from PUT Method");
+    }
+
+    @DeleteMapping
+    public MessageDTO deleteGreeting() {
+        return new MessageDTO("Hello from DELETE Method");
+    }
+}
