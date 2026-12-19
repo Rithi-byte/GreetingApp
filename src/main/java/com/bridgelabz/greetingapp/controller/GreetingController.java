@@ -1,6 +1,7 @@
 package com.bridgelabz.greetingapp.controller;
 
 import com.bridgelabz.greetingapp.dto.MessageDTO;
+import com.bridgelabz.greetingapp.service.GreetingService;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,6 +12,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController                  // return values are converted to JSON
 @RequestMapping("/greeting")     // common start of every URL here
 public class GreetingController {
+
+    private final GreetingService greetingService;
+
+    // Spring passes the service in (constructor injection)
+    public GreetingController(GreetingService greetingService) {
+        this.greetingService = greetingService;
+    }
 
     /*
     Using GreetingController return JSON for different HTTP Methods
@@ -33,5 +41,13 @@ public class GreetingController {
     @DeleteMapping
     public MessageDTO deleteGreeting() {
         return new MessageDTO("Hello from DELETE Method");
+    }
+
+    /*
+    Extend GreetingController to use Services Layer to get Simple Greeting message "Hello World"
+    */
+    @GetMapping("/service")
+    public MessageDTO getSimpleGreeting() {
+        return new MessageDTO(greetingService.getGreeting());
     }
 }
