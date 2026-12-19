@@ -93,4 +93,12 @@ public class GreetingController {
     public List<Greeting> findAllGreetings() {
         return greetingService.findAllGreetings();
     }
+
+    /*
+    Ability for the Greeting App to Edit a Greeting Message in the Repository
+    */
+    @PutMapping("/{id}")
+    public Greeting editGreeting(@PathVariable Long id, @RequestBody MessageDTO body) {
+        return greetingService.editGreeting(id, body.message());
+    }
 }

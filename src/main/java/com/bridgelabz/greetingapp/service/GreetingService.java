@@ -5,7 +5,9 @@ import com.bridgelabz.greetingapp.exception.GreetingNotFoundException;
 import com.bridgelabz.greetingapp.model.Greeting;
 import com.bridgelabz.greetingapp.repository.GreetingRepository;
 import java.util.List;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service      // business logic lives here, not in the controller
 public class GreetingService {
@@ -41,5 +43,14 @@ public class GreetingService {
 
     public List<Greeting> findAllGreetings() {
         return greetingRepository.findAll();
+    }
+
+    public Greeting editGreeting(Long id, String message) {
+        if (message == null || message.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Message is required");      // 400
+        }
+        Greeting greeting = findGreeting(id);      // 404 if it does not exist
+        greeting.setMessage(message);
+        return greetingRepository.save(greeting);      // has an id, so save() updates the row
     }
 }
