@@ -7,6 +7,7 @@ import com.bridgelabz.greetingapp.service.GreetingService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -74,5 +75,13 @@ public class GreetingController {
     @ResponseStatus(HttpStatus.CREATED)      // 201
     public Greeting saveGreeting(@RequestBody UserDTO user) {
         return greetingService.saveGreeting(user);
+    }
+
+    /*
+    Ability for the Greeting App to find a Greeting Message by Id in the Repository
+    */
+    @GetMapping("/{id}")
+    public Greeting findGreeting(@PathVariable Long id) {
+        return greetingService.findGreeting(id);
     }
 }

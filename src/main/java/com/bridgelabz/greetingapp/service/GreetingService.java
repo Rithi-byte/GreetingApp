@@ -1,6 +1,7 @@
 package com.bridgelabz.greetingapp.service;
 
 import com.bridgelabz.greetingapp.dto.UserDTO;
+import com.bridgelabz.greetingapp.exception.GreetingNotFoundException;
 import com.bridgelabz.greetingapp.model.Greeting;
 import com.bridgelabz.greetingapp.repository.GreetingRepository;
 import org.springframework.stereotype.Service;
@@ -31,5 +32,9 @@ public class GreetingService {
 
     public Greeting saveGreeting(UserDTO user) {
         return greetingRepository.save(new Greeting(getGreeting(user)));
+    }
+
+    public Greeting findGreeting(Long id) {
+        return greetingRepository.findById(id).orElseThrow(() -> new GreetingNotFoundException(id));
     }
 }
