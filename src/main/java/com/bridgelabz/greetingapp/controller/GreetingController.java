@@ -1,11 +1,13 @@
 package com.bridgelabz.greetingapp.controller;
 
 import com.bridgelabz.greetingapp.dto.MessageDTO;
+import com.bridgelabz.greetingapp.dto.UserDTO;
 import com.bridgelabz.greetingapp.service.GreetingService;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -49,5 +51,16 @@ public class GreetingController {
     @GetMapping("/service")
     public MessageDTO getSimpleGreeting() {
         return new MessageDTO(greetingService.getGreeting());
+    }
+
+    /*
+    Ability for the Greeting App to give Greeting message with
+    1. User First Name and Last Name or
+    2. With just First Name or Last Name based on User attributes provided or
+    3. Just Hello World
+    */
+    @PostMapping("/message")
+    public MessageDTO getUserGreeting(@RequestBody UserDTO user) {
+        return new MessageDTO(greetingService.getGreeting(user));
     }
 }
