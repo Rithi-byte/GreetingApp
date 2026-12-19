@@ -4,6 +4,7 @@ import com.bridgelabz.greetingapp.dto.UserDTO;
 import com.bridgelabz.greetingapp.exception.GreetingNotFoundException;
 import com.bridgelabz.greetingapp.model.Greeting;
 import com.bridgelabz.greetingapp.repository.GreetingRepository;
+import java.util.List;
 import org.springframework.stereotype.Service;
 
 @Service      // business logic lives here, not in the controller
@@ -36,5 +37,9 @@ public class GreetingService {
 
     public Greeting findGreeting(Long id) {
         return greetingRepository.findById(id).orElseThrow(() -> new GreetingNotFoundException(id));
+    }
+
+    public List<Greeting> findAllGreetings() {
+        return greetingRepository.findAll();
     }
 }
