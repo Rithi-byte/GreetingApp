@@ -4,6 +4,7 @@ import com.bridgelabz.greetingapp.dto.MessageDTO;
 import com.bridgelabz.greetingapp.dto.UserDTO;
 import com.bridgelabz.greetingapp.model.Greeting;
 import com.bridgelabz.greetingapp.service.GreetingService;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -83,5 +84,13 @@ public class GreetingController {
     @GetMapping("/{id}")
     public Greeting findGreeting(@PathVariable Long id) {
         return greetingService.findGreeting(id);
+    }
+
+    /*
+    Ability for the Greeting App to List all the Greeting Messages in the Repository
+    */
+    @GetMapping("/all")
+    public List<Greeting> findAllGreetings() {
+        return greetingService.findAllGreetings();
     }
 }
