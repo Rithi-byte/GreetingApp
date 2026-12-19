@@ -53,4 +53,8 @@ public class GreetingService {
         greeting.setMessage(message);
         return greetingRepository.save(greeting);      // has an id, so save() updates the row
     }
+
+    public void deleteGreeting(Long id) {
+        greetingRepository.delete(findGreeting(id));      // 404 if it does not exist
+    }
 }

@@ -101,4 +101,13 @@ public class GreetingController {
     public Greeting editGreeting(@PathVariable Long id, @RequestBody MessageDTO body) {
         return greetingService.editGreeting(id, body.message());
     }
+
+    /*
+    Ability for the Greeting App to delete a Greeting Message in the Repository
+    */
+    @DeleteMapping("/{id}")
+    public MessageDTO deleteGreeting(@PathVariable Long id) {
+        greetingService.deleteGreeting(id);
+        return new MessageDTO("Greeting deleted with id " + id);
+    }
 }
