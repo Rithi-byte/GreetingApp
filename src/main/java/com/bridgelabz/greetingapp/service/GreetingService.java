@@ -1,10 +1,19 @@
 package com.bridgelabz.greetingapp.service;
 
 import com.bridgelabz.greetingapp.dto.UserDTO;
+import com.bridgelabz.greetingapp.model.Greeting;
+import com.bridgelabz.greetingapp.repository.GreetingRepository;
 import org.springframework.stereotype.Service;
 
 @Service      // business logic lives here, not in the controller
 public class GreetingService {
+
+    private final GreetingRepository greetingRepository;
+
+    // Spring passes the repository in (constructor injection)
+    public GreetingService(GreetingRepository greetingRepository) {
+        this.greetingRepository = greetingRepository;
+    }
 
     public String getGreeting() {
         return "Hello World";
@@ -18,5 +27,9 @@ public class GreetingService {
         if (hasFirst) return "Hello " + user.getFirstName();
         if (hasLast) return "Hello " + user.getLastName();
         return getGreeting();      // no name given
+    }
+
+    public Greeting saveGreeting(UserDTO user) {
+        return greetingRepository.save(new Greeting(getGreeting(user)));
     }
 }

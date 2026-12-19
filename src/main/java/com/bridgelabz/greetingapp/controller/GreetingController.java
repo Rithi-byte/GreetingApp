@@ -2,13 +2,16 @@ package com.bridgelabz.greetingapp.controller;
 
 import com.bridgelabz.greetingapp.dto.MessageDTO;
 import com.bridgelabz.greetingapp.dto.UserDTO;
+import com.bridgelabz.greetingapp.model.Greeting;
 import com.bridgelabz.greetingapp.service.GreetingService;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController                  // return values are converted to JSON
@@ -62,5 +65,14 @@ public class GreetingController {
     @PostMapping("/message")
     public MessageDTO getUserGreeting(@RequestBody UserDTO user) {
         return new MessageDTO(greetingService.getGreeting(user));
+    }
+
+    /*
+    Ability for the Greeting App to save the Greeting Message in the Repository
+    */
+    @PostMapping("/save")
+    @ResponseStatus(HttpStatus.CREATED)      // 201
+    public Greeting saveGreeting(@RequestBody UserDTO user) {
+        return greetingService.saveGreeting(user);
     }
 }
